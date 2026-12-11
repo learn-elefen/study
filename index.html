@@ -1,163 +1,46 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Word-Mix Translator</title>
-  <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 24px; line-height: 1.35; }
-    textarea { width: 100%; min-height: 140px; padding: 12px; font-size: 16px; }
-    .row { display: flex; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
-    button, select { padding: 10px 12px; font-size: 15px; }
-    .hint { opacity: 0.75; font-size: 13px; margin-top: 8px; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa">
+<title>Aprende Elefen · AEE</title>
+<style>
+:root{--ink:#18283e;--muted:#65758a;--line:#dce3eb;--paper:#fff;--bg:#f5f7fa;--green:#238352;--green-dark:#17663e;--gold:#b9871b;--blue:#2462a6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.56}button:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:4px}header{background:white;border-bottom:1px solid var(--line)}.top{max-width:760px;margin:auto;display:flex;align-items:center;gap:13px;padding:19px 20px}.logo{width:62px;height:62px;flex:none;position:relative;overflow:hidden;border-radius:14px;display:grid;place-items:center;box-shadow:0 2px 5px #15283b28}.logo svg{position:absolute;inset:0;width:100%;height:100%}.logo b{position:relative;color:#fff;letter-spacing:-1px;font-size:23px;text-shadow:0 1px 3px #000,1px 0 2px #000,-1px 0 2px #000}.brand{flex:1;min-width:0}.brand h1{font-size:20px;line-height:1.2;margin:0}.brand small{font-size:12px;color:var(--muted)}.xp{white-space:nowrap;font-weight:800;color:var(--gold);font-size:15px}.wrap{max-width:700px;margin:30px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 8px 24px #162b4910}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.hero{border-radius:16px;background:#183956;color:white;padding:23px;margin:12px 0 20px;position:relative;overflow:hidden}.hero h2{font-size:34px;margin:0 0 4px;line-height:1.15}.hero p{margin:0;color:#e4eef7}.hero small{display:block;margin-top:14px;color:#c8d9e8}.hero:after{content:'';position:absolute;right:-55px;bottom:-95px;width:210px;height:210px;border:30px solid #ffffff0c;border-radius:50%;pointer-events:none}h2,h3,p{margin-top:0}h3{font-size:17px;margin-bottom:10px}.vocab{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:20px}.vocab div{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line)}.vocab b{font-size:15px}.vocab span{font-size:13px;color:var(--muted)}.tip{background:#f0f5fa;padding:15px;border-radius:12px;margin:16px 0;font-size:14px}.btn{display:block;width:100%;border:0;border-radius:13px;background:var(--green);color:#fff;font-weight:750;padding:15px 16px;box-shadow:0 3px 0 var(--green-dark);min-height:52px}.btn:hover:not(:disabled){background:var(--green-dark)}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none;margin-top:12px}.secondary:hover:not(:disabled){background:#f0f5fa}.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);font-weight:650}.progress{height:12px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:12px 0 26px}.bar{height:100%;background:#36a86c;border-radius:20px;transition:width .25s ease}.question{font-size:20px;margin-bottom:14px}.prompt{font-size:24px;font-weight:700;white-space:pre-line;background:#f3f6f9;padding:24px 16px;border-radius:14px;text-align:center;margin-bottom:21px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;display:flex;align-items:center;gap:13px;border:2px solid var(--line);border-radius:13px;padding:14px;background:#fff;color:var(--ink);font-weight:600;min-height:57px}.option:hover:not(:disabled){border-color:#9db7d5}.option.selected{border-color:var(--blue);background:#edf5ff}.option.right{border-color:var(--green);background:#eaf7ef}.option.wrong{border-color:#c44343;background:#fff0f0}.option:disabled{opacity:1}.num{width:27px;height:27px;display:grid;place-items:center;font-size:12px;color:var(--muted);border:1px solid #cbd5df;border-radius:7px;flex:none}.mark{margin-left:auto;font-weight:800}.feedback{min-height:0;margin:20px 0}.feedback:not(:empty){padding:14px;background:#edf8f1;border-radius:12px;color:#185f39}.feedback.bad{background:#fff0ee;color:#a33131}.feedback p{margin:5px 0 0;font-size:14px}.results{text-align:center}.trophy{font-size:49px;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat{border:1px solid var(--line);border-radius:14px;padding:16px 5px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}.review{text-align:left;margin:22px 0}.review article{background:#f3f6f9;border-radius:10px;padding:12px;margin-top:9px;font-size:14px}.review article p{margin:4px 0}.status{color:var(--muted);font-size:13px;margin:0 0 18px}.back{border:0;background:none;color:var(--muted);padding:8px 0;margin-bottom:10px;font-size:14px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:22px 12px 30px}.footer p{margin:3px}.footer a{color:var(--blue)}.motto{font-weight:700;letter-spacing:.3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:480px){.wrap{margin:16px auto;padding:0 11px}.card{padding:19px;border-radius:17px}.top{padding:15px 13px;gap:10px}.logo{width:50px;height:50px}.logo b{font-size:20px}.brand h1{font-size:18px}.brand small{font-size:11px}.xp{font-size:13px}.prompt{font-size:22px}.vocab{gap:0 12px}.hero h2{font-size:29px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1>Word-Mix Translator</h1>
-
-  <label for="input">Input</label>
-  <textarea id="input" placeholder="Type English (or coded text) here..."></textarea>
-
-  <div class="row">
-    <button id="encode">Encode →</button>
-    <button id="decode">← Decode</button>
-
-    <label>
-      Suffix:
-      <select id="suffix">
-        <option value="a" selected>a</option>
-        <option value="o">o</option>
-      </select>
-    </label>
-
-    <label>
-      Preserve capitalization:
-      <select id="caps">
-        <option value="yes" selected>Yes</option>
-        <option value="no">No</option>
-      </select>
-    </label>
-  </div>
-
-  <label for="output">Output</label>
-  <textarea id="output" readonly></textarea>
-
-  <div class="hint">
-    Rule: move first letter to end + add suffix (encode). Remove suffix + move last letter to front (decode).
-    Punctuation and spacing are preserved.
-  </div>
-
+<header><div class="top"><div class="logo" aria-label="AEE, Elefen flag colors"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0064b1" d="M0 100V0H40Z"/><path fill="#44a548" d="M0 100L40 0H80Z"/><path fill="#ffdf00" d="M0 100L80 0H100V25Z"/><path fill="#f59020" d="M0 100L100 25V64Z"/><path fill="#df2638" d="M0 100L100 64V100Z"/></svg><b>AEE</b></div><div class="brand"><h1 lang="lfn">Aprende Elefen</h1><small lang="lfn">La Asosia Esuan de Elefen</small></div><div class="xp" id="xp">⚡ 0 XP</div></div></header>
+<main class="wrap"><section class="card" id="app"></section></main>
+<footer class="footer"><p class="motto" lang="lfn">Un lingua. Un comunia. Un mundo.</p><p lang="lfn">La Asosia Esuan de Elefen (AEE)</p><p>Language reference: <a href="https://elefen.org/salon/lingua/viajores/engles.html" target="_blank" rel="noopener">Elefen for Travellers</a> · <a href="https://elefen.org/salon/gramatica/en/" target="_blank" rel="noopener">Grammar</a></p><p>Vocabulary reference: George Boeree, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; exercises and presentation adapted for this lesson.</p></footer>
 <script>
-  const inputEl = document.getElementById("input");
-  const outputEl = document.getElementById("output");
-  const suffixEl = document.getElementById("suffix");
-  const capsEl = document.getElementById("caps");
-
-  function isLetter(ch) {
-    return /[A-Za-z]/.test(ch);
-  }
-
-  // Split into tokens while preserving spaces and punctuation:
-  // - words: sequences containing letters/apostrophes
-  // - everything else: single characters (punctuation, spaces, emojis, etc.)
-  function tokenize(text) {
-    const tokens = [];
-    let i = 0;
-
-    while (i < text.length) {
-      const ch = text[i];
-
-      // Word token: starts with a letter
-      if (isLetter(ch)) {
-        let j = i + 1;
-        while (j < text.length) {
-          const c = text[j];
-          // Keep letters and internal apostrophes (don't, you're)
-          if (isLetter(c) || c === "'") j++;
-          else break;
-        }
-        tokens.push(text.slice(i, j));
-        i = j;
-      } else {
-        // Non-word token: keep exact char (space/punct)
-        tokens.push(ch);
-        i++;
-      }
-    }
-    return tokens;
-  }
-
-  function detectCapsStyle(word) {
-    if (word.toUpperCase() === word) return "upper";
-    if (word[0].toUpperCase() === word[0] && word.slice(1).toLowerCase() === word.slice(1)) return "title";
-    return "lower";
-  }
-
-  function applyCapsStyle(word, style) {
-    if (style === "upper") return word.toUpperCase();
-    if (style === "title") return word[0].toUpperCase() + word.slice(1).toLowerCase();
-    return word.toLowerCase();
-  }
-
-  function encodeWord(word, suffix, preserveCaps) {
-    // Keep original caps style if requested
-    const style = preserveCaps ? detectCapsStyle(word) : "lower";
-
-    // Work in lowercase for transformation
-    const w = word.toLowerCase();
-    if (w.length === 0) return word;
-
-    // If it's just "'" or weird edge, return as-is
-    if (!/[a-z]/.test(w)) return word;
-
-    // Move first letter to end, add suffix
-    const first = w[0];
-    const rest = w.slice(1);
-    const coded = rest + first + suffix;
-
-    return preserveCaps ? applyCapsStyle(coded, style) : coded;
-  }
-
-  function decodeWord(word, suffix, preserveCaps) {
-    const style = preserveCaps ? detectCapsStyle(word) : "lower";
-    const w = word.toLowerCase();
-
-    // Only decode if it ends with the chosen suffix and has enough length
-    if (!w.endsWith(suffix) || w.length < 2) return word;
-
-    const core = w.slice(0, -1); // remove suffix
-    const last = core[core.length - 1];
-    const rest = core.slice(0, -1);
-    const plain = last + rest;
-
-    return preserveCaps ? applyCapsStyle(plain, style) : plain;
-  }
-
-  function transform(text, mode) {
-    const suffix = suffixEl.value;
-    const preserveCaps = capsEl.value === "yes";
-    const tokens = tokenize(text);
-
-    const out = tokens.map(tok => {
-      // Only transform word tokens (they start with a letter)
-      if (tok.length && isLetter(tok[0])) {
-        return mode === "encode"
-          ? encodeWord(tok, suffix, preserveCaps)
-          : decodeWord(tok, suffix, preserveCaps);
-      }
-      return tok; // punctuation/space/etc.
-    });
-
-    return out.join("");
-  }
-
-  document.getElementById("encode").addEventListener("click", () => {
-    outputEl.value = transform(inputEl.value, "encode");
-  });
-
-  document.getElementById("decode").addEventListener("click", () => {
-    outputEl.value = transform(inputEl.value, "decode");
-  });
-</script>
-</body>
-</html>
+'use strict';
+// Add future lessons by extending the lesson data and navigation.
+const vocab=[['Alo!','Hello!'],['Bon matina!','Good morning!'],['Bon dia!','Good day / afternoon!'],['Bon sera!','Good evening!'],['Bon note!','Good night!'],['Como lo vade?','How are you?'],['Me vade bon.','I’m doing well.'],['Grasias!','Thank you!'],['E tu?','And you?'],['Cual es tua nom?','What is your name?'],['Mea nom es…','My name is…'],['Encantada!','Nice to meet you!'],['Asta plu tarda!','See you later!'],['Adio!','Goodbye!']];
+const questions=[
+ {task:'Translate into Elefen',prompt:'Good morning!',options:['Bon matina!','Bon sera!','Bon note!'],correct:0,note:'Matina means morning.'},
+ {task:'Translate into English',prompt:'Como lo vade?',options:['What’s your name?','How are you?','Where are you?'],correct:1,note:'This is a common way to ask how someone is doing.'},
+ {task:'Choose the appropriate response',prompt:'Como lo vade?',options:['Adio!','Mea nom es Adam.','Me vade bon, grasias.'],correct:2,note:'Me vade bon means I’m doing well.'},
+ {task:'Translate into Elefen',prompt:'What is your name?',options:['Cual es mea nom?','Cual es tua nom?','Como lo vade?'],correct:1,note:'Tua means your, while mea means my.'},
+ {task:'Translate into English',prompt:'Encantada!',options:['Nice to meet you!','Good evening!','Thank you!'],correct:0,note:'Encantada is used when meeting someone.'},
+ {task:'Translate into Elefen',prompt:'See you later!',options:['Bon matina!','Asta plu tarda!','Me vade bon.'],correct:1,note:'Asta plu tarda is a farewell.'},
+ {task:'Translate into English',prompt:'Mea nom es Maria.',options:['Your name is Maria.','I know Maria.','My name is Maria.'],correct:2,note:'Mea nom es… means My name is…'},
+ {task:'Choose the appropriate response',prompt:'Me vade bon, grasias. E tu?',options:['Ance me vade bon.','Cual es tua nom?','Bon note!'],correct:0,note:'Ance means also or too.'},
+ {task:'Translate into Elefen',prompt:'Good evening!',options:['Bon dia!','Bon note!','Bon sera!'],correct:2,note:'Sera means evening.'},
+ {task:'Translate into English',prompt:'Adio!',options:['Please!','Goodbye!','Welcome!'],correct:1,note:'Adio is a farewell.'}
+];
+const key='aee-elefen-lesson1-v1';let saved={best:null,attempts:0};try{const data=JSON.parse(localStorage.getItem(key)||'null');if(data&&Number.isInteger(data.best)&&data.best>=0&&data.best<=questions.length&&Number.isInteger(data.attempts)&&data.attempts>=0)saved=data}catch(e){}
+let stage='intro',index=0,selected=-1,checked=false,score=0,misses=[];const app=document.getElementById('app');const xp=document.getElementById('xp');
+function save(){saved={best:Math.max(saved.best??0,score),attempts:saved.attempts+1};try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+function begin(){index=0;selected=-1;checked=false;score=0;misses=[];stage='practice';render(true)}
+function home(){stage='intro';score=0;render(true)}
+function choose(n){if(stage!=='practice'||checked)return;selected=n;render(false);document.querySelector(`[data-choice="${n}"]`)?.focus({preventScroll:true})}
+function check(){if(stage!=='practice'||checked||selected<0)return;checked=true;const q=questions[index];if(selected===q.correct)score++;else misses.push({index,selected});render(false);document.getElementById('next')?.focus({preventScroll:true})}
+function next(){if(!checked||stage!=='practice')return;if(index+1===questions.length){stage='done';save()}else{index++;selected=-1;checked=false}render(true)}
+function render(scroll=false){xp.textContent='⚡ '+(score*10)+' XP';if(stage==='intro'){
+ app.innerHTML=`<div class="eyebrow">Unit 1 · La comensa</div><div class="hero"><h2 lang="lfn">Bon dia!</h2><p>Lesson 1 · Greetings and introductions</p><small>10 questions · 100 possible XP</small></div>${saved.best!==null?`<p class="status">Best score: ${saved.best*10}% · Completed ${saved.attempts} ${saved.attempts===1?'time':'times'}</p>`:''}<h3>What you'll learn</h3><p>Greet someone, ask how they are, introduce yourself and say goodbye.</p><div class="vocab">${vocab.map(([a,b])=>`<div><b lang="lfn">${a}</b><span>${b}</span></div>`).join('')}</div><div class="tip"><b>Grammar tip</b><br><span lang="lfn">Me</span> = I · <span lang="lfn">Tu</span> = you<br><span lang="lfn">Mea</span> = my · <span lang="lfn">Tua</span> = your<br><span lang="lfn">Es</span> means am, is or are.</div><button class="btn" id="start">Comensa! · Start lesson</button>`;document.getElementById('start').onclick=begin;
+ }else if(stage==='practice'){const q=questions[index];const right=selected===q.correct;app.innerHTML=`<button class="back" id="home">← Lesson overview</button><div class="meta"><span>Exercise ${index+1} of ${questions.length}</span><span>${score} correct</span></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${questions.length}" aria-valuenow="${index+(checked?1:0)}"><div class="bar" style="width:${100*(index+(checked?1:0))/questions.length}%"></div></div><h2 class="question">${q.task}</h2><div class="prompt" lang="${q.task==='Translate into Elefen'?'en':'lfn'}">${q.prompt}</div><div class="options" role="group" aria-label="Answer choices">${q.options.map((o,i)=>`<button data-choice="${i}" class="option ${checked&&i===q.correct?'right':checked&&i===selected?'wrong':i===selected?'selected':''}" aria-pressed="${i===selected}" ${checked?'disabled':''}><span class="num">${i+1}</span><span lang="${q.task==='Translate into English'?'en':'lfn'}">${o}</span><span class="mark">${checked&&i===q.correct?'✓':checked&&i===selected?'×':i===selected?'✓':''}</span></button>`).join('')}</div><div class="feedback ${checked&&!right?'bad':''}" role="status">${checked?`<b>${right?'Coreta! +10 XP':'Not quite. Correct answer: '+q.options[q.correct]}</b><p>${q.note}</p>`:''}</div>${checked?`<button class="btn" id="next">${index===questions.length-1?'See results':'Continua'}</button>`:`<button class="btn" id="check" ${selected<0?'disabled':''}>Verifica · Check</button>`}`;document.getElementById('home').onclick=()=>{if(index===0&&!checked||confirm('Leave this attempt? Your current answers will be lost.'))home()};app.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.choice)));if(checked)document.getElementById('next').onclick=next;else document.getElementById('check').onclick=check;
+ }else{app.innerHTML=`<div class="results"><div class="trophy" aria-hidden="true">🏆</div><div class="eyebrow">Lesson finished</div><h2 lang="lfn">Leson completa!</h2><p lang="lfn">Bon labora!</p><div class="stats"><div class="stat"><strong>${score*10}</strong><span>XP earned</span></div><div class="stat"><strong>${score*10}%</strong><span>Accuracy</span></div><div class="stat"><strong>${score}/${questions.length}</strong><span>Correct</span></div></div><p class="status">Best score: ${saved.best*10}%</p>${misses.length?`<div class="review"><h3>Review your mistakes</h3>${misses.map(m=>{const q=questions[m.index];return `<article><b>${q.prompt}</b><p>Your answer: ${q.options[m.selected]}</p><p>Correct: <strong>${q.options[q.correct]}</strong></p><p>${q.note}</p></article>`}).join('')}</div>`:'<p>Perfeta! Every answer was correct.</p>'}<button class="btn" id="again">Practice again</button><button class="btn secondary" id="home">Lesson overview</button></div>`;document.getElementById('again').onclick=begin;document.getElementById('home').onclick=home}
+ if(scroll){window.scrollTo(0,0);const title=app.querySelector('h2');if(title){title.tabIndex=-1;title.focus({preventScroll:true})}}
+}
+document.addEventListener('keydown',e=>{if(stage!=='practice'||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(!checked&&['1','2','3'].includes(e.key)){choose(Number(e.key)-1);e.preventDefault()}});render();
+</script></body></html>
